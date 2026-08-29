@@ -1,0 +1,5 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Sun Aug 23 11:14:18 CDT 2026
+lib-0.0.1-SNAPSHOT-jar-with-dependencies.jar>=
+lib-0.0.1-SNAPSHOT.jar>=
+lib-0.0.1-SNAPSHOT.pom>=
