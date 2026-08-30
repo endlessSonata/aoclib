@@ -176,6 +176,12 @@ public class SpecialMath {
 		return a * d - c * b;
 	}
 
+	public static int factorial(int x) {
+		assert x >= 0;
+		if(x == 0 || x == 1) return 1;
+		return x * factorial(x - 1);
+	}
+
 	public static int sumStream(Stream<Integer> integerStream) {
 		return streamSolve(integerStream, 0, (x, sum) -> sum.addAndGet(x));
 	}

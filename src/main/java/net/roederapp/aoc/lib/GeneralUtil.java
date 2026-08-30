@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class GeneralUtil {
 	public static <T> boolean arrContains(T search, T[] arr) {
@@ -64,5 +66,28 @@ public class GeneralUtil {
 
 	public static <T> Set<T> dupe(Set<T> in){
         return new TreeSet<>(in);
+	}
+
+	public static <T> Stream<List<T>> permutationsOf(Set<T> of) {
+		if(of.isEmpty()) {
+			return Stream.of();
+		} else if(of.size() == 1) {
+			return Stream.of(List.of(of.stream().findFirst().get()));
+		} else if(of.size() == 2) {
+			TwoSet<T> pair = new TwoSet<>(of);
+			return Stream.of(List.of(pair.item1, pair.item2), List.of(pair.item2, pair.item1));
+		}
+
+		return of.parallelStream()
+				.flatMap(x -> {
+					Set<T> ofMinus = of.stream().filter(y -> !x.equals(y)).collect(Collectors.toSet());
+					return permutationsOf(ofMinus)
+							.map(y -> {
+								List<T> nextLayer = new ArrayList<>(y.size() + 1);
+								nextLayer.add(x);
+								nextLayer.addAll(y);
+								return nextLayer;
+							});
+				});
 	}
 }

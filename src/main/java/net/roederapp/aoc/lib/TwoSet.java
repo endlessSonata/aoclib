@@ -15,6 +15,17 @@ public class TwoSet<T> implements Set<T> {
         this.iteratorSet = Set.of(item1, item2);
     }
 
+    public TwoSet(Collection<T> other) {
+        assert other.size() == 2;
+        Iterator<T> it = other.iterator();
+        assert it.hasNext();
+        item1 = it.next();
+        assert it.hasNext();
+        item2 = it.next();
+        assert !it.hasNext();
+        this.iteratorSet = Set.of(item1, item2);
+    }
+
     public int size() {
         return 2;
     }
