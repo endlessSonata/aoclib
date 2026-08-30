@@ -2,6 +2,7 @@ package net.roederapp.aoc.lib;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 public class StringUtil {
     public static boolean isDigit(char i) {

@@ -120,7 +120,7 @@ public class Area2D implements Comparable<Area2D>, Cloneable, Iterable<Point> {
 
     public Iterator<Point> iterator() {
         return this.isNormalized ? new Iterator<>() {
-            final long maxX;
+            final long startX, maxX;
             final long maxY;
             long x;
             long y;
@@ -129,6 +129,7 @@ public class Area2D implements Comparable<Area2D>, Cloneable, Iterable<Point> {
                 this.maxX = Area2D.this.b.x.longValue();
                 this.maxY = Area2D.this.b.y.longValue();
                 this.x = Area2D.this.a.x.longValue();
+                startX = this.x;
                 this.y = Area2D.this.a.y.longValue();
             }
 
@@ -139,7 +140,7 @@ public class Area2D implements Comparable<Area2D>, Cloneable, Iterable<Point> {
             public Point next() {
                 Point p = new Point(this.x, this.y);
                 if (this.maxX == this.x) {
-                    this.x = 0L;
+                    this.x = startX;
                     ++this.y;
                 } else {
                     ++this.x;
