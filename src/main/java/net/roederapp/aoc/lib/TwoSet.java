@@ -23,7 +23,11 @@ public class TwoSet<T> implements Set<T> {
         assert it.hasNext();
         item2 = it.next();
         assert !it.hasNext();
-        this.iteratorSet = Set.of(item1, item2);
+        if(bothElementsAreEqual()) {
+            this.iteratorSet = Set.of(item1);
+        } else {
+            this.iteratorSet = Set.of(item1, item2);
+        }
     }
 
     public int size() {
@@ -100,6 +104,15 @@ public class TwoSet<T> implements Set<T> {
 
     public void clear() {
         throw new RuntimeException("TwoSet is immutable");
+    }
+
+    public boolean bothElementsAreEqual() {
+        if(this.item1 == null) {
+            return this.item2 == null;
+        } else if (this.item2 == null) {
+            return false;
+        }
+        return item1.equals(item2);
     }
 
     public boolean equals(Object o) {

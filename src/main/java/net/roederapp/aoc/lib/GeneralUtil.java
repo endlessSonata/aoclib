@@ -1,7 +1,9 @@
 package net.roederapp.aoc.lib;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -88,6 +90,45 @@ public class GeneralUtil {
 								nextLayer.addAll(y);
 								return nextLayer;
 							});
+				});
+	}
+
+	public static <T> Stream<Map<T, Integer>> combinationsOf(List<T> of) {
+		if(of.isEmpty()) {
+			return Stream.of(Map.of());
+		} else if(of.size() == 1) {
+			return Stream.of(
+					Map.of(),
+					Map.of(of.stream().findFirst().get(), 1)
+			);
+		} else if(of.size() == 2) {
+			TwoSet<T> pair = new TwoSet<>(of);
+			if(pair.bothElementsAreEqual()) {
+				return Stream.of(
+						Map.of(),
+						Map.of(pair.item1, 1),
+						Map.of(pair.item1, 2)
+				);
+			}
+
+			return Stream.of(
+					Map.of(),
+					Map.of(pair.item1, 1),
+					Map.of(pair.item2, 1),
+					Map.of(pair.item1, 1, pair.item2, 1)
+			);
+		}
+
+		return SpecialMath.combinateBooleans((byte) of.size())
+				.map(x -> {
+					Map<T, Integer> combination = new HashMap<>();
+					for(int i = 0; i < x.size(); i++) {
+						if(x.get(i)) {
+							combination.putIfAbsent(of.get(i), 0);
+							combination.compute(of.get(i), (k, v) -> v + 1);
+						}
+					}
+					return combination;
 				});
 	}
 }
