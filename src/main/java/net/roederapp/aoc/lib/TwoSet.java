@@ -2,6 +2,7 @@ package net.roederapp.aoc.lib;
 
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.Objects;
 import java.util.Set;
 
 public class TwoSet<T> implements Set<T> {
@@ -12,7 +13,12 @@ public class TwoSet<T> implements Set<T> {
     public TwoSet(T item1, T item2) {
         this.item1 = item1;
         this.item2 = item2;
-        this.iteratorSet = Set.of(item1, item2);
+
+        if(Objects.equals(item1, item2)) {
+            this.iteratorSet = Set.of(item1);
+        } else {
+            this.iteratorSet = Set.of(item1, item2);
+        }
     }
 
     public TwoSet(Collection<T> other) {
