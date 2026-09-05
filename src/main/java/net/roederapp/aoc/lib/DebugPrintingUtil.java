@@ -7,11 +7,15 @@ import java.util.Map;
 import java.util.Set;
 
 public class DebugPrintingUtil {
-    public static void printGrid(Area2D inBounds, char background, Map<Set<Point>, Character> drawSets, Map<Point, Character> drawPoints) {
-        for(char[] line : drawGrid(inBounds, background, drawSets, drawPoints)) {
+
+    public static void printGrid(char[][] grid) {
+        for(char[] line : grid) {
             System.out.println(line);
         }
+    }
 
+    public static void printGrid(Area2D inBounds, char background, Map<Set<Point>, Character> drawSets, Map<Point, Character> drawPoints) {
+        printGrid(drawGrid(inBounds, background, drawSets, drawPoints));
     }
 
     public static char[][] drawGrid(Area2D inBounds, char background, Map<Set<Point>, Character> drawSets, Map<Point, Character> drawPoints) {
