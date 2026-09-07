@@ -13,6 +13,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -112,6 +113,12 @@ public class SpecialMath {
 		return output.intValue();
 	}
 
+	private static long streamSolveLong(Stream<Long> integerStream, long initialValue, BiConsumer<Long, AtomicLong> action) {
+		AtomicLong output = new AtomicLong(initialValue);
+		integerStream.forEach((x) -> action.accept(x, output));
+		return output.longValue();
+	}
+
 	public static Stream<List<Boolean>> combinateBooleans(byte listLength) {
 		if (listLength > 63) {
 			throw new RuntimeException("Not enough bits");
@@ -196,5 +203,21 @@ public class SpecialMath {
 
 	public static int minStream(Stream<Integer> integerStream) {
 		return streamSolve(integerStream, Integer.MAX_VALUE, (x, max) -> max.set(x < max.get() ? x : max.get()));
+	}
+
+	public static long sumStreamLong(Stream<Long> longStream) {
+		return streamSolveLong(longStream, 0L, (x, sum) -> sum.addAndGet(x));
+	}
+
+	public static long productStreamLong(Stream<Long> longStream) {
+		return streamSolveLong(longStream, 1L, (x, product) -> product.set(product.get() * x));
+	}
+
+	public static long maxStreamLong(Stream<Long> longStream) {
+		return streamSolveLong(longStream, Long.MIN_VALUE, (x, max) -> max.set(x > max.get() ? x : max.get()));
+	}
+
+	public static long minStreamLong(Stream<Long> longStream) {
+		return streamSolveLong(longStream, Long.MAX_VALUE, (x, max) -> max.set(x < max.get() ? x : max.get()));
 	}
 }

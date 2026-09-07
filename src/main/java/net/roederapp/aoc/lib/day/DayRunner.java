@@ -24,13 +24,13 @@ public class DayRunner {
     static <Output> void runStandardDay(AocDay<?, ?, String> day, Function<String, Output>... runDayMethod) {
         System.out.println("Day: " + day.dayNumber());
         Optional<String> inFileOpt = ResourceHelper.listFileResources().stream().filter((y) -> !y.contains("Test")).filter((x) -> x.endsWith(day.rootInputFile())).findFirst();
+
+        String userDir = System.getProperty("user.dir");
         if (inFileOpt.isPresent()) {
-            String file = inFileOpt.get().equals(day.rootInputFile()) ? System.getProperty("user.dir") + "/" + inFileOpt.get() : inFileOpt.get();
+            String file = inFileOpt.get().equals(day.rootInputFile()) ? userDir + "/" + inFileOpt.get() : inFileOpt.get();
             Arrays.stream(runDayMethod).forEach((x) -> System.out.println(x.apply(file)));
         } else {
-            PrintStream var10000 = System.err;
-            String var10001 = System.getProperty("user.dir");
-            var10000.println("File not found: " + var10001 + "/" + day.rootInputFile());
+            System.err.println("File not found: " + userDir + "/" + day.rootInputFile());
         }
 
     }
@@ -38,7 +38,7 @@ public class DayRunner {
     public static void runDays(int year, Integer... days) {
         List<AocDay<?, ?, ?>> aocDays;
         try {
-            aocDays = getDayInstancesForYear("net.roederapp.aoc.year" + year);
+            aocDays = getDayInstancesForYear(PACKAGE_BASE + year);
         } catch (IOException e) {
             e.printStackTrace();
             throw new RuntimeException();

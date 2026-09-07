@@ -32,7 +32,7 @@ public class FileMatcher {
 
 	public static List<Matcher> readInput(final Pattern p, final String file){
 		ArrayList<Matcher> ms = new ArrayList<>();
-		try (BufferedReader br = new BufferedReader(new FileReader(new File(file)))){
+		try (BufferedReader br = new BufferedReader(new FileReader(file))){
 			String line; 
 			while ((line = br.readLine()) != null) {
 				Matcher m = p.matcher(line);
@@ -55,7 +55,7 @@ public class FileMatcher {
 		int[][] o = new int[lines.size()][];
 
 		for(int i = 0; i < lines.size(); ++i) {
-			char[] line = ((String)lines.get(i)).toCharArray();
+			char[] line = lines.get(i).toCharArray();
 			o[i] = new int[line.length];
 
 			for(int j = 0; j < line.length; ++j) {
@@ -71,11 +71,11 @@ public class FileMatcher {
 	}
 
 	public static List<List<String>> readCsvInput(final String file, final Character... seperator){
-		List<List<String>> o = new ArrayList<List<String>>();
+		List<List<String>> o = new ArrayList<>();
 		try (BufferedReader br = new BufferedReader(new FileReader(file))){
 			String line;
 			while ((line = br.readLine()) != null) {
-				List<String> sepLine = new ArrayList<String>();
+				List<String> sepLine = new ArrayList<>();
 				StringBuilder sb = new StringBuilder();
 				for(Character c : line.toCharArray()) {
 					if(GeneralUtil.arrContains(c, seperator)) {

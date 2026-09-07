@@ -6,9 +6,9 @@ public abstract class AocDay<OutputDay1, OutputDay2, Input> implements Comparabl
 
     public abstract void runDay();
 
-    public abstract OutputDay1 runDayPart1OnInput(Input var1);
+    public abstract OutputDay1 runDayPart1OnInput(Input input);
 
-    public abstract OutputDay2 runDayPart2OnInput(Input var1);
+    public abstract OutputDay2 runDayPart2OnInput(Input input);
 
     public abstract int dayNumber();
 

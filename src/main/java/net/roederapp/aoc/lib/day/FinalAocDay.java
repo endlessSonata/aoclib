@@ -6,13 +6,13 @@ public abstract class FinalAocDay<Output> extends AocDay<Output, Object, String>
         DayRunner.runStandardDay(this, this::runDayOnInput);
     }
 
-    public abstract Output runDayOnInput(String var1);
+    public abstract Output runDayOnInput(String input);
 
-    public Output runDayPart1OnInput(String in) {
-        return this.runDayOnInput(in);
+    public Output runDayPart1OnInput(String input) {
+        return this.runDayOnInput(input);
     }
 
-    public Object runDayPart2OnInput(String in) {
+    public Object runDayPart2OnInput(String input) {
         throw new RuntimeException("A final AOC day has no 2nd puzzle.");
     }
 }
